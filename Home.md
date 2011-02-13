@@ -21,3 +21,10 @@ To finalize the release, merge its branch into `master` and `develop`, and tag `
     $ git merge --no-ff release-1.2
     $ git branch -d release-1.2
 
+And update PyPi & documentation:
+    $ cd docs/src; make clean html
+    $ python2.5 ./setup.py test
+    $ python2.5 ./setup.py sdist bdist_egg register upload
+    $ scp -r docs/* xrehurek@aurora.fi.muni.cz:/nlp/projekty/gensim/public_html/
+
+
