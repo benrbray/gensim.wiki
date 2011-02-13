@@ -1,0 +1,23 @@
+Branching model follows [[http://nvie.com/posts/a-successful-git-branching-model/]]: 
+* `master` branch is stable, HEAD is the latest release
+* `develop` branch contains latest code for the next release.
+
+For a new feature, branch off `develop`:
+    $ git checkout -b myfeature develop
+
+To merge a feature back into `develop`:
+    $ git checkout develop
+    $ git merge --no-ff myfeature
+    $ git branch -d myfeature
+
+To start a new release, first branch off `develop`:
+    $ git checkout -b release-1.2 develop
+
+To finalize the release, merge its branch into `master` and `develop`, and tag `master`:
+    $ git checkout master
+    $ git merge --no-ff release-1.2
+    $ git tag -a 1.2
+    $ git checkout develop
+    $ git merge --no-ff release-1.2
+    $ git branch -d release-1.2
+
