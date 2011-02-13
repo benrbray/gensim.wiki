@@ -1,4 +1,5 @@
 Branching model follows [[http://nvie.com/posts/a-successful-git-branching-model/]]: 
+
 * `master` branch is stable, HEAD is the latest release
 * `develop` branch contains latest code for the next release.
 
