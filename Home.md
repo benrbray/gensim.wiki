@@ -1,7 +1,8 @@
 Branching model follows [[http://nvie.com/posts/a-successful-git-branching-model/]]: 
 
-* `master` branch is stable, HEAD is the latest release
-* `develop` branch contains latest code for the next release.
+* `master` branch is stable, HEAD is always the latest release
+* `develop` branch contains the latest code for the next release.
+* various feature branches, to be merged into `develop` upon completion
 
 For a new feature, branch off `develop`:
     $ git checkout -b myfeature develop
