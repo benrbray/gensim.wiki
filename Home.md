@@ -19,6 +19,7 @@ To finalize the release, merge its branch into `master` and `develop`, and tag `
     $ git checkout master
     $ git merge --no-ff release-1.2
     $ git tag -a 1.2
+    $ git push --tags origin master
     $ git checkout develop
     $ git merge --no-ff release-1.2
     $ git branch -d release-1.2
