@@ -11,6 +11,7 @@ To merge a feature back into `develop`:
     $ git checkout develop
     $ git merge --no-ff myfeature
     $ git branch -d myfeature
+    $ git push --tags origin develop
 
 To start a new release, first branch off `develop`:
     $ git checkout -b release-1.2 develop
