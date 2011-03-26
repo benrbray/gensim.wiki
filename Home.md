@@ -14,16 +14,17 @@ To merge a feature back into `develop`:
     $ git push --tags origin develop
 
 To start a new release, first branch off `develop`:
-    $ git checkout -b release-1.2 develop
+    $ export RELEASE=0.7.8
+    $ git checkout -b release-${RELEASE} develop
 
 To finalize the release, merge its branch into `master` and `develop`, and tag `master`:
     $ git checkout master
-    $ git merge --no-ff release-1.2
-    $ git tag -a 1.2
+    $ git merge --no-ff release-${RELEASE}
+    $ git tag -a ${RELEASE}
     $ git push --tags origin master
     $ git checkout develop
-    $ git merge --no-ff release-1.2
-    $ git branch -d release-1.2
+    $ git merge --no-ff release-${RELEASE}
+    $ git branch -d release-${RELEASE}
 
 And update PyPi & documentation:
     $ cd docs/src; make clean html
