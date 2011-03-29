@@ -32,3 +32,14 @@ And update PyPi & documentation:
     $ python2.5 ./setup.py sdist bdist_egg register upload
     $ scp -r docs/src/_build/html/* xrehurek@aurora.fi.muni.cz:/nlp/projekty/gensim/public_html/
 
+Whitespace
+-----------
+
+There should be no trailing whitespace in source code. Whitespace on empty Python lines (lines separating blocks of code/methods etc.) is fine and even desirable, but more difficult to work around in git.
+
+To make sure you didn't introduce any trailing whitespace in your commit, enable the pre-commit hook (=move file `.git/hooks/pre-commit.sample` to `.git/hooks/pre-commit`). In this file, there should be a line:
+    exec git diff-index --check --cached $against --
+Change it to
+    exec git diff-index --check --cached $against src
+
+Now every commit inside the `src` directory will be first checked by this hook. If there is trailing whitespace, the hook will refuse the commit and give you the offending line(s), which you must fix first.
