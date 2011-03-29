@@ -42,6 +42,6 @@ To make sure you didn't introduce any trailing whitespace in your commit, enable
 Change it to
     exec git diff-index --check --cached $against src
 
-Now every commit inside the `src` directory will be first checked by this hook. If there is trailing whitespace, the hook will refuse the commit and give you the offending line(s), which you must fix first.
+Now every commit inside the `src` directory will be first checked by this hook. If there is trailing whitespace, the hook will refuse the commit and give you the offending line(s), which you must fix first. Fix either manually or en-masse with:
 
     $ find src -name '*.py' | xargs sed -i '' 's/[[:space:]]*$//'
