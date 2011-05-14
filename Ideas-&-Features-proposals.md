@@ -13,3 +13,4 @@ An unorganized heap of ideas and remarks. I'd like this to supercede `TODO.txt`.
   * pie charts for LDA topic visualization
   * document-document similarity visualizations etc.
 * remove `len()` calls from `(Sparse)MatrixSimilarity`, so that the corpus to be indexed can be a generator (once-only stream of documents)
+* add chunking to transformations (same way it's now in similarity queries) = process more than one document per transformation, to speed things up.
