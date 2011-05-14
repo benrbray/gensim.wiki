@@ -4,7 +4,9 @@ An unorganized heap of ideas and remarks. I'd like this to supercede `TODO.txt`.
 * add GUI (web browser-based) to distributed computing -- manage active nodes, status, node load, failures, etc.
   * or better yet, integrate some **sane** higher-level framework for distrib. comp., **don't re-invent the wheel**
 * more extensive unit testing
-* distributed similarity queries; maybe replace the compute-all-then-only-return-top10 algorithm with something more sophisticated... if it actually improves performance
+* distributed similarity queries
+* `mmap` index files (or all disk-based) matrices, to facilitate distributing algos at process level on the same machine 
+* maybe replace the compute-all-then-only-return-top10 algorithm with something more sophisticated... if it actually improves performance
   * see also issue #5 https://github.com/piskvorky/gensim/issues#issue/5
 * new visualization package; design interfaces based on a gensim user survey
   * pie charts for LDA topic visualization
