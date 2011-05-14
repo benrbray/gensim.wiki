@@ -11,3 +11,4 @@ An unorganized heap of ideas and remarks. I'd like this to supercede `TODO.txt`.
 * new visualization package; design interfaces based on a gensim user survey
   * pie charts for LDA topic visualization
   * document-document similarity visualizations etc.
+* remove `len()` calls from `(Sparse)MatrixSimilarity`, so that the corpus to be indexed can be a generator (once-only stream of documents)
