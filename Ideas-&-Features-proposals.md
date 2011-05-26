@@ -6,6 +6,8 @@ An unorganized heap of ideas and remarks. I'd like this to supercede `TODO.txt`.
 * more extensive unit testing
   * cover the fact that feature order shouldn't matter (e.g. svmlight corpus is broken at the moment and no test catches it)
 * distributed similarity queries
+* clean Unicode vs. bytestring logic
+  * probably use Unicode everywhere by default internally, and explicitly convert to byte where memory matters (Dictionary) 
 * `mmap` similarity index files (or all disk-based matrices!), to facilitate distributing algos at process level on the same machine 
 * maybe replace the compute-all-then-only-return-top10 algorithm with something more sophisticated... if it actually improves performance
   * see also issue #5 https://github.com/piskvorky/gensim/issues#issue/5
