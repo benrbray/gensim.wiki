@@ -8,7 +8,7 @@ An unorganized heap of ideas and remarks. I'd like this to supercede `TODO.txt`.
 * distributed similarity queries
 * clean Unicode vs. bytestring logic
   * probably use Unicode everywhere by default internally, and explicitly convert to byte where memory matters (Dictionary)
-  * also check the `parsing` module
+  * also check the `parsing` module by Stephan
 * `mmap` similarity index files (or all disk-based matrices!), to facilitate distributing algos at process level on the same machine 
 * maybe replace the compute-all-then-only-return-top10 algorithm with something more sophisticated... if it actually improves performance
   * see also issue #5 https://github.com/piskvorky/gensim/issues#issue/5
@@ -19,4 +19,4 @@ An unorganized heap of ideas and remarks. I'd like this to supercede `TODO.txt`.
 * add chunking to transformations (same way it's now in similarity queries) = process more than one document per transformation, to speed things up.
 * storage improvements:
   * consider [[http://www.pytables.org]] for storing large arrays (suggested by Matt Goodman) 
-  * support for serializing to gzip/bz2 with `MmCorpus` (in addition reading from gzip/bz2, which is already there)
+  * support for serializing to gzip/bz2 with `MmCorpus` (in addition to reading from gzip/bz2, which is already there)
