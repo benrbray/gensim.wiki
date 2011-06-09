@@ -9,7 +9,7 @@ An unorganized heap of ideas and remarks. I'd like this to supercede `TODO.txt`.
 * clean up Unicode vs. bytestring logic in `gensim`
   * probably use Unicode everywhere by default internally, and explicitly convert to byte where memory matters (Dictionary)
   * also check the `parsing` module by Stephan
-* `mmap` similarity index files (or all disk-based matrices!), to facilitate distributing algos at process level on the same machine 
+* <strike>`mmap` similarity index files (or all disk-based matrices!), to facilitate distributing algos at process level on the same machine </strike> DONE
 * maybe replace the compute-all-then-only-return-top10 algorithm with something more sophisticated... if it actually improves performance
   * see also issue #5 https://github.com/piskvorky/gensim/issues#issue/5
 * new visualization package; design interfaces based on a gensim user survey
