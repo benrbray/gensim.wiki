@@ -48,11 +48,11 @@ To make sure you didn't introduce any trailing whitespace in your commit, enable
 
 Change it to:
 
-    exec git diff-index --check --cached $against src
+    exec git diff-index --check --cached $against gensim
 
-Now every commit inside the `src` directory will be first checked by this hook. If there is trailing whitespace, the hook will refuse the commit and give you the offending line(s), which you must fix first. Fix either manually or en-masse with:
+Now every commit inside the `gensim` directory will be first checked by this hook. If there is trailing whitespace, the hook will refuse the commit and give you the offending line(s), which you must fix first. Fix either manually or en-masse with:
 
     $ # for MacOS and other BSD's
-    $ find src -name '*.py' | xargs sed -i '' 's/[[:space:]]*$//'
+    $ find gensim -name '*.py' | xargs sed -i '' 's/[[:space:]]*$//'
     $ # for GNU sed (i.e. GNU/Linux distros)
-    $ find src -name '*.py' | xargs sed -i 's/\s*$//'
+    $ find gensim -name '*.py' | xargs sed -i 's/\s*$//'
