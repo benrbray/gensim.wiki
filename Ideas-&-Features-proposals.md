@@ -20,3 +20,4 @@ An unorganized heap of ideas and remarks. I'd like this to supercede `TODO.txt`.
   * consider [[http://www.pytables.org]] for storing large arrays (suggested by Matt Goodman) 
   * support for serializing to gzip/bz2 with `MmCorpus` (in addition to reading from gzip/bz2, which is already there)
 * try if using `matutils.sparse2full` instead of fancy indexing in `LdaModel.inference` speeds things up
+* add the hashing trick, to allow dynamic vacabulary (dictionary) updates
