@@ -3,6 +3,7 @@ An unorganized heap of ideas and remarks. I'd like this to supercede `TODO.txt`.
 * add word-word similarities (in addition to the document-document already in gensim)
 * add GUI (web browser-based) to distributed computing -- manage active nodes, status, node load, failures, etc.
   * or better yet, integrate some **sane** higher-level framework for distrib. comp., **don't re-invent the wheel**
+  * Twitter released Storm: https://github.com/nathanmarz/storm/wiki/Rationale a distributed system for "painless" real-time computing. See how difficult it is to setup&use and how it fits gensim's bill.
 * more extensive unit testing
   * cover the fact that feature order shouldn't matter (e.g. svmlight corpus is broken at the moment and no test catches it)
 * distributed similarity queries
