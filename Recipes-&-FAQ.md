@@ -11,4 +11,6 @@ A: You mentioned 'gensim.matutils.veclen' and 'gensim.matutils.unitvec'. Can you
 ---
 
 ###Q: How do you calculate the vector V in LSI space?
-A: With the singular value decomposition of your corpus `X` being `X=U*S*V^T`, doing `lsi[X]` computes `U^-1*X`, which equals `V*S` (basic linear algebra). So if you want `V`, divide `lsi[X]` by `S`: `V = gensim.matutils.corpus2dense(lsi[training_corpus], len(lsi.projection.s)).T / lsi.projection.s` to get `V` as a 2d numpy array.
+A: With the singular value decomposition of your corpus `X` being `X=U*S*V^T`, doing `lsi[X]` computes `U^-1*X`, which equals `V*S` (basic linear algebra). So if you want `V`, divide `lsi[X]` by `S`: 
+
+  `V = gensim.matutils.corpus2dense(lsi[training_corpus], len(lsi.projection.s)).T / lsi.projection.s`, to get `V` as a 2d numpy array.
