@@ -22,3 +22,4 @@ An unorganized heap of ideas and remarks. I'd like this to supercede `TODO.txt`.
   * support for serializing to gzip/bz2 with `MmCorpus` (in addition to reading from gzip/bz2, which is already there)
 * try if using `matutils.sparse2full` instead of fancy indexing in `LdaModel.inference` speeds things up
 * add the hashing trick, to allow dynamic vacabulary (dictionary) updates
+* test asymmetric alpha for LDA -- it's already there in code, but gain intuition about it and check robustness. And maybe set asymmetric as the default, I guess a skewed distribution is more natural than flat (ala zipf).
