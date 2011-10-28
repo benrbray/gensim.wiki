@@ -1,3 +1,29 @@
+The code for `gensim` is hosted here, on github. Contributions in the form of [pull requests](http://help.github.com/send-pull-requests/) are welcome. You may also report an issue or bug here (see the [Issues](https://github.com/piskvorky/gensim/issues) tab above).
+
+Below are some code-style and git-flow guidelines.
+
+Whitespace
+-----------
+
+There should be no trailing whitespace in source code. Whitespace on empty Python lines (lines separating blocks of code/methods etc.) is fine and even desirable, but not supported in git natively and therefore more difficult to work around.
+
+To make sure you didn't introduce any trailing whitespace in your commit, enable the pre-commit hook (=move file `.git/hooks/pre-commit.sample` to `.git/hooks/pre-commit`). In this file, there should be a line:
+
+    exec git diff-index --check --cached $against --
+
+Change it to:
+
+    exec git diff-index --check --cached $against gensim
+
+Now every commit inside the `gensim` directory will be first checked by this hook. If there is trailing whitespace, the hook will refuse the commit and give you the offending line(s), which you must fix first. Fix either manually or en-masse with:
+
+    $ # for MacOS and other BSD's
+    $ find gensim -name '*.py' | xargs sed -i '' 's/[[:space:]]*$//'
+    $ # for GNU sed (i.e. GNU/Linux distros)
+    $ find gensim -name '*.py' | xargs sed -i 's/\s*$//'
+
+-----
+
 Branching model follows [[http://nvie.com/posts/a-successful-git-branching-model/]]: 
 
 * `master` branch is stable, HEAD is always the latest release
@@ -36,23 +62,3 @@ And update PyPi & documentation:
     $ python2.5 ./setup.py test
     $ python2.5 ./setup.py sdist bdist_egg register upload
     $ scp -r docs/src/_build/html/* radimrehurek.com:public_html/gensim
-
-Whitespace
------------
-
-There should be no trailing whitespace in source code. Whitespace on empty Python lines (lines separating blocks of code/methods etc.) is fine and even desirable, but not supported in git natively and therefore more difficult to work around.
-
-To make sure you didn't introduce any trailing whitespace in your commit, enable the pre-commit hook (=move file `.git/hooks/pre-commit.sample` to `.git/hooks/pre-commit`). In this file, there should be a line:
-
-    exec git diff-index --check --cached $against --
-
-Change it to:
-
-    exec git diff-index --check --cached $against gensim
-
-Now every commit inside the `gensim` directory will be first checked by this hook. If there is trailing whitespace, the hook will refuse the commit and give you the offending line(s), which you must fix first. Fix either manually or en-masse with:
-
-    $ # for MacOS and other BSD's
-    $ find gensim -name '*.py' | xargs sed -i '' 's/[[:space:]]*$//'
-    $ # for GNU sed (i.e. GNU/Linux distros)
-    $ find gensim -name '*.py' | xargs sed -i 's/\s*$//'
