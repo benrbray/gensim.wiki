@@ -58,7 +58,6 @@ To finalize the release, merge its branch into `master` and `develop`, and tag `
 
 And update PyPi & documentation:
 
-    $ cd docs/src; make clean html
+    $ cd docs/src; make clean html upload
     $ python2.5 ./setup.py test
     $ python2.5 ./setup.py sdist bdist_egg register upload
-    $ scp -r docs/src/_build/html/* radimrehurek.com:public_html/gensim
