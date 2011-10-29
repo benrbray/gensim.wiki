@@ -1,6 +1,6 @@
 The code for `gensim` is hosted here, on github. Contributions in the form of [pull requests](http://help.github.com/send-pull-requests/) are welcome. You may also report an issue or bug [here](https://github.com/piskvorky/gensim/issues).
 
-Should your contribution be included in the `gensim` project, you will also have to **agree to assign joint ownership** of your changes (your code patch, documentation fix, whatever) to me. This means I will have the full rights to incorporate, distribute and/or further modify your changes, without any fees or restrictions (this is an open-source project!).
+Should your contribution be included in the `gensim` project, you will also have to **agree to assign joint ownership** of your changes (your code patch, documentation fix, whatever) to me. This means I will have the full rights to incorporate, distribute and/or further modify your changes, without any fees or restrictions. This is needed in open-source projects because you are automatically the copyright owner of your contribution by law, and I cannot do anything with it without your permission.
 
 Below are some code-style and git-flow guidelines.
 
