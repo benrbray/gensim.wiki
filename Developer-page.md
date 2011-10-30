@@ -1,10 +1,7 @@
 The code for `gensim` is hosted here, on github. Contributions in the form of [pull requests](http://help.github.com/send-pull-requests/) are welcome. You may also report an issue or bug [here](https://github.com/piskvorky/gensim/issues).
 
-Should your contribution be included in the `gensim` project, you will also have to **agree to assign joint ownership** of your changes (your code patch, documentation fix, whatever) to me. This means I will have the full rights to incorporate, distribute and/or further modify your changes, without any fees or restrictions. This is needed in open-source projects because you are automatically the copyright owner of your contribution by law, and I cannot do anything with it without your permission.
 
-Below are some code-style and git-flow guidelines.
-
-Whitespace
+Code style
 -----------
 
 There should be no trailing whitespace in source code. Whitespace on empty Python lines (lines separating blocks of code/methods etc.) is fine and even desirable, but not supported in git natively and therefore more difficult to work around.
@@ -24,7 +21,8 @@ Now every commit inside the `gensim` directory will be first checked by this hoo
     $ # for GNU sed (i.e. GNU/Linux distros)
     $ find gensim -name '*.py' | xargs sed -i 's/\s*$//'
 
------
+Git flow
+---------
 
 Branching model follows [[http://nvie.com/posts/a-successful-git-branching-model/]]: 
 
@@ -42,6 +40,9 @@ To merge a feature back into `develop`:
     $ git merge --no-ff myfeature
     $ git branch -d myfeature
     $ git push --tags origin develop
+
+Making a new release
+----------------------
 
 To start a new release, first branch off `develop`:
 
@@ -63,3 +64,7 @@ And update PyPi & documentation:
     $ cd docs/src; make clean html upload
     $ python2.5 ./setup.py test
     $ python2.5 ./setup.py sdist bdist_egg register upload
+
+Legal
+------
+Should your contribution be included in the `gensim` project, you will also have to **agree to assign joint ownership** of your changes (your code patch, documentation fix, whatever) to me. This means I will have the full rights to incorporate, distribute and/or further modify your changes, without any fees or restrictions. This is needed in open-source projects because you are automatically the copyright owner of your contribution by law, and I cannot do anything with it without your permission.
