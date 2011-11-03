@@ -1,4 +1,4 @@
-The code for `gensim` is hosted here, on github. Contributions in the form of [pull requests](http://help.github.com/send-pull-requests/) are welcome. You may also report an issue or bug [here](https://github.com/piskvorky/gensim/issues).
+The code for `gensim` is hosted here, on github. Contributions in the form of [pull requests](http://help.github.com/send-pull-requests/) are welcome, be it for code or documentation. You may also report an issue or bug [here](https://github.com/piskvorky/gensim/issues).
 
 If you don't feel confident in your git and/or Python, you can get up-to-speed with [these tutorials](http://matthew-brett.github.com/pydagogue/). If your contribution is more in the idea department rather than code, use the [gensim mailing list](http://groups.google.com/group/gensim).
 
@@ -21,6 +21,20 @@ Now every commit inside the `gensim` directory will be first checked by this hoo
     $ find gensim -name '*.py' | xargs sed -i '' 's/[[:space:]]*$//'
     $ # for GNU sed (i.e. GNU/Linux distros)
     $ find gensim -name '*.py' | xargs sed -i 's/\s*$//'
+
+Documentation
+-------------
+
+Python docstrings are for an overview of the functionality, to anchor a class or method conceptually and check their parameters, **not** to describe how things work internally in detail. For all other cases, the code ought to be its own documentation. Any non-obvious tricks and coding patterns that may confuse an otherwise literate Python programmer need a source code comment.
+
+**Gensim is in permanent need of better tutorials, usage examples, as well as clearer docstrings. Contributions are most welcome.**
+
+API documentation that appears on the web is automatically generated from docstrings, via [Sphinx](http://sphinx.pocoo.org):
+
+    cd docs/src
+    make clean html 
+    make upload # upload to web: need write access to radimrehurek.com
+
 
 Git flow
 ---------
