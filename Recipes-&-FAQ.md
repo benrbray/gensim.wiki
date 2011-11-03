@@ -6,7 +6,11 @@ A: `total_sum = sum(dict(doc).get(123, 0) for doc in corpus)`
 ---
 
 ###Q: How do you calculate the vector length of a term?
-A: You mentioned 'gensim.matutils.veclen' and 'gensim.matutils.unitvec'. Can you use the tutorials as the example?
+A: (note that "vector length" only makes sense for non-zero vectors): 
+
+1. If the input vector `vec` is in gensim sparse format (a list of 2-tuples) : `length = math.sqrt(sum(val**2 for _, val in vec))`, or use `length = gensim.matutils.veclen(vec)`.
+2. If the input vector is a numpy array: `length = gensim.matutils.blas_nrm2(vec)`
+3. If the input vector is in a `scipy.sparse` format: `length = numpy.sqrt(numpy.sum(vec.tocsr().data**2))`
 
 ---
 
