@@ -1,11 +1,11 @@
 ##Add your useful code snippets and recipes here. You can also post a short question -- please only ask questions that can be fully answered in a sentence or two. No open-ended questions or discussions here.
 
-###Q: How many times does a feature with id `123` appear in a corpus?
+###Q1: How many times does a feature with id `123` appear in a corpus?
 A: `total_sum = sum(dict(doc).get(123, 0) for doc in corpus)`
 
 ---
 
-###Q: How do you calculate the vector length of a term?
+###Q2: How do you calculate the vector length of a term?
 A: (note that "vector length" only makes sense for non-zero vectors): 
 
 1. If the input vector `vec` is in gensim sparse format (a list of 2-tuples) : `length = math.sqrt(sum(val**2 for _, val in vec))`, or use `length = gensim.matutils.veclen(vec)`.
@@ -16,7 +16,7 @@ Also note that if you want the length just to normalize a vector to unit length,
 
 ---
 
-###Q: How do you calculate the vector V in LSI space?
+###Q3: How do you calculate the vector V in LSI space?
 A: With the singular value decomposition of your corpus `X` being `X=U*S*V^T`, doing `lsi[X]` computes `U^-1*X`, which equals `V*S` (basic linear algebra). So if you want `V`, divide `lsi[X]` by `S`: 
 
   `V = gensim.matutils.corpus2dense(lsi[X], len(lsi.projection.s)).T / lsi.projection.s`, to get `V` as a 2d numpy array.
