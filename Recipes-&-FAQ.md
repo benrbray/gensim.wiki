@@ -23,3 +23,11 @@ A: Given a model `lsi = LsiModel(X, ...)`, with the truncated singular value dec
 
 ###Q4: How do you output the U, S, V^T matrices of LSI?
 A: After creating the LSI model `lsi = models.LsiModel(corpus, ...)`, the U and S matrices are in `lsi.projection.u` and `lsi.projection.s`. The V (or V^T) matrix is not stored explicitly -- if you need it, you can compute it with an extra pass over `corpus` (see Q3 above).
+
+
+###Q5: I am getting out of memory errors with LSI. How much memory do I need?
+A: The final model is stored as a matrix of `num_terms x num_topics` numbers. With 8 bytes per number (double precision), that's `8 * num_terms * num_topics`, i.e. for 100k terms in dictionary and 500 topics, the model will be `8*100,000*500 = 400MB`. 
+
+That's just the output -- during the actual computation of this model, temporary copies are needed, so in practice, you'll need about 3x that amount. For the 100k dictionary and 500 topics example, you'll actually need ~1.2GB to create the LSI model.
+
+When out of memory, you'll have to either reduce the dictionary size or the number of topics.
