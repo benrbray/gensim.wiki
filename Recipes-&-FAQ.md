@@ -30,4 +30,4 @@ A: The final model is stored as a matrix of `num_terms x num_topics` numbers. Wi
 
 That's just the output -- during the actual computation of this model, temporary copies are needed, so in practice, you'll need about 3x that amount. For the 100k dictionary and 500 topics example, you'll actually need ~1.2GB to create the LSI model.
 
-When out of memory, you'll have to either reduce the dictionary size or the number of topics.
+When out of memory, you'll have to either reduce the dictionary size or the number of topics. The memory footprint is not affected by the number of training documents, though.
