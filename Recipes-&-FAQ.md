@@ -33,7 +33,7 @@ That's just the output -- during the actual computation of this model, temporary
 When out of memory, you'll have to either reduce the dictionary size or the number of topics. The memory footprint is not affected by the number of training documents, though.
 
 ###Q6: I have many text files under a directory, each file is a single document. How do I create a corpus from that?
-A: See http://radimrehurek.com/gensim/tut1.html#corpus-streaming-one-document-at-a-time . If you're having trouble going through the files, have a look at the following snippet (it accepts all `.txt` files, even in subdirectories):
+A: See http://radimrehurek.com/gensim/tut1.html#corpus-streaming-one-document-at-a-time . If you're having trouble going through the files, have a look at the following snippet (it accepts all `.txt` files, even in nested subdirectories):
 
 ```
 import os
@@ -56,5 +56,7 @@ class MyCorpus(object):
             yield self.dictionary.doc2bow(tokens)
 
 corpus = MyCorpus('/tmp/test')
-...
+for vector in corpus:
+    print vector
+    ...
 ```
