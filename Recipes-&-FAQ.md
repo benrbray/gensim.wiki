@@ -42,7 +42,7 @@ import gensim
 def iter_documents(top_directory):
     for root, dirs, files in os.walk(top_directory):
         for file in filter(lambda file: file.endswith('.txt'), files):
-            document = open(os.path.join(root, file)).read()
+            document = open(os.path.join(root, file)).read() # read the entire document, as one big string
             yield gensim.utils.tokenize(document, lower=True) # or whatever tokenization suits you
 
 class MyCorpus(object):
