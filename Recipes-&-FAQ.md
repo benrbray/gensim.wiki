@@ -35,7 +35,7 @@ When out of memory, you'll have to either reduce the dictionary size or the numb
 ###Q6: I have many text files under a directory, each file is a single document. How do I create a corpus from that?
 A: See http://radimrehurek.com/gensim/tut1.html#corpus-streaming-one-document-at-a-time . If you're having trouble going through the files, have a look at the following snippet (it accepts all `.txt` files, even in nested subdirectories):
 
-```
+```python
 import os
 import gensim
 
