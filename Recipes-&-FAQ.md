@@ -31,3 +31,30 @@ A: The final model is stored as a matrix of `num_terms x num_topics` numbers. Wi
 That's just the output -- during the actual computation of this model, temporary copies are needed, so in practice, you'll need about 3x that amount. For the 100k dictionary and 500 topics example, you'll actually need ~1.2GB to create the LSI model.
 
 When out of memory, you'll have to either reduce the dictionary size or the number of topics. The memory footprint is not affected by the number of training documents, though.
+
+###Q6: I have many text files under a directory, each file is a single document. How do I create a corpus from that?
+A: See http://radimrehurek.com/gensim/tut1.html#corpus-streaming-one-document-at-a-time . If you're having trouble going through the files, have a look at the following snippet (it accepts all `.txt` files, even in subdirectories):
+
+```
+import os
+import gensim
+
+def iter_documents(top_directory):
+    for root, dirs, files in os.walk(top_directory):
+        for file in filter(lambda file: file.endswith('.txt'), files):
+            fname = os.path.join(root, file)
+            yield gensim.utils.tokenize(open(fname).read(), lower=True)
+
+class MyCorpus(object):
+    def __init__(self, top_dir):
+        self.top_dir = top_dir
+        self.dictionary = gensim.corpora.Dictionary(iter_documents(top_dir))
+        self.dictionary.filter_extremes(no_below=1, keep_n=30000) # check API docs for pruning params
+
+    def __iter__(self):
+        for tokens in iter_documents(self.top_dir):
+            yield self.dictionary.doc2bow(tokens)
+
+corpus = MyCorpus('/tmp/test')
+...
+```
