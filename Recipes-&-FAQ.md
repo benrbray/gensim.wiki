@@ -43,7 +43,7 @@ def iter_documents(top_directory):
     for root, dirs, files in os.walk(top_directory):
         for file in filter(lambda file: file.endswith('.txt'), files):
             fname = os.path.join(root, file)
-            yield gensim.utils.tokenize(open(fname).read(), lower=True)
+            yield gensim.utils.tokenize(open(fname).read(), lower=True) # or whatever tokenization suits you
 
 class MyCorpus(object):
     def __init__(self, top_dir):
