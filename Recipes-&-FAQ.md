@@ -12,7 +12,7 @@ A: (note that "vector length" only makes sense for non-zero vectors):
 2. If the input vector is a numpy array: `length = gensim.matutils.blas_nrm2(vec)`
 3. If the input vector is in a `scipy.sparse` format: `length = numpy.sqrt(numpy.sum(vec.tocsr().data**2))`
 
-Also note that if you want the length just to normalize a vector to unit length, you might as well call `gensim.matutils.unitvec(vec)`, which accepts any of these three formats as input.
+Also note that if you want the length just to normalize a vector to unit length, you might as well call `gensim.matutils.unitvec(vec)`, which accepts **any of these three formats** as input.
 
 ---
 
