@@ -1,4 +1,4 @@
-##Add your useful code snippets and recipes here. You can also post a short question -- please only ask questions that can be fully answered in a sentence or two. No open-ended questions or discussions here.
+Add your useful code snippets and recipes here. You can also post a short question -- please only ask questions that can be fully answered in a sentence or two. No open-ended questions or discussions here.
 
 ###Q1: How many times does a feature with id `123` appear in a corpus?
 A: `total_sum = sum(dict(doc).get(123, 0) for doc in corpus)`
