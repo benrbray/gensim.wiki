@@ -36,8 +36,6 @@ When out of memory, you'll have to either reduce the dictionary size or the numb
 A: See http://radimrehurek.com/gensim/tut1.html#corpus-streaming-one-document-at-a-time . If you're having trouble going through the files, have a look at the following snippet (it accepts all `.txt` files, even in nested subdirectories):
 
 ```python
-import os
-import gensim
 
 def iter_documents(top_directory):
     """Iterate over all documents, yielding a document (=list of utf8 tokens) at a time."""
@@ -64,7 +62,7 @@ for vector in corpus: # convert each document to a bag-of-word vector
 
 ###Q7: I have many text files under a directory, each file is a single document. How do I create a word2vec model from that?
 
-A: (by **Christian Ledermann**)
+A: (by [Christian Ledermann](https://github.com/cleder))
 
 *This code makes the simplifying assumption that sentence-ending punctuation should be excluded from the text and that `.` and `:` always end a sentence.*
 
