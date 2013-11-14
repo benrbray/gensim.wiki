@@ -62,9 +62,9 @@ for vector in corpus: # convert each document to a bag-of-word vector
     ...
 ```
 
-###Q6: I have many text files under a directory, each file is a single document. How do I create a word2vec model from that?
+###Q7: I have many text files under a directory, each file is a single document. How do I create a word2vec model from that?
 
-
+This code makes the assumption that sentence-ending punctuation should be excluded from the text and that . and : always end a sentence. . and : frequently do not end sentences. Additionally, some users will want punctuation since it does carry semantic information.
 
 ```python
 #!/usr/bin/env python
