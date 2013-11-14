@@ -64,51 +64,24 @@ for vector in corpus: # convert each document to a bag-of-word vector
 
 ###Q7: I have many text files under a directory, each file is a single document. How do I create a word2vec model from that?
 
-This code makes the assumption that sentence-ending punctuation should be excluded from the text and that . and : always end a sentence. . and : frequently do not end sentences. Additionally, some users will want punctuation since it does carry semantic information.
+A: (by **Christian Ledermann**)
+
+*This code makes the simplifying assumption that sentence-ending punctuation should be excluded from the text and that `.` and `:` always end a sentence.*
 
 ```python
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-import logging
-import sys, os
-import re
-from gensim.models.word2vec import Word2Vec
-
-from gensim import utils
-
-SPLIT_SENTENCES = re.compile(u"[.!?:]\s+")
 
 class DirOfPlainTextCorpus(object):
     """Iterate over sentences of all plaintext files in a directory """
+    SPLIT_SENTENCES = re.compile(u"[.!?:]\s+")  # split sentences on these characters
 
     def __init__(self, dirname):
         self.dirname = dirname
 
     def __iter__(self):
-        files = os.listdir(self.dirname)
-        for fn in files:
-            f = open(os.path.join(self.dirname, fn), 'r')
-            sentences = SPLIT_SENTENCES.split(f.read())
-            for sentence in sentences:
-                yield [token.encode('utf8') for token in utils.tokenize(sentence, lowercase=True, deacc=True, errors='ignore')
-                    if 2 <= len(token) <= 25 and not token.startswith('_')]
-            f.close()
+        for fn in os.listdir(self.dirname):
+            text = open(os.path.join(self.dirname, fn)).read()
+            for sentence in self.SPLIT_SENTENCES.split(text)
+                yield gensim.utils.simple_preprocess(sentence, deacc=True)
 
-if __name__ == "__main__":
-    logging.basicConfig(format='%(asctime)s : %(threadName)s : %(levelname)s : %(message)s', level=logging.INFO)
-    logging.info("running %s" % " ".join(sys.argv))
-    if len(sys.argv) >1:
-        infile = sys.argv[1]
-    else:
-        print 'usage: %s directory [outfilename]' % sys.argv[0]
-        sys.exit(1)
-    model = Word2Vec(DirOfPlainTextCorpus(infile), size=200, min_count=5, workers=2)
-
-    if len(sys.argv) > 2:
-        outfile = sys.argv[2]
-    else:
-        outfile = 'word2vec-outfile'
-    model.save(outfile + '.model')
-    model.save_word2vec_format(outfile + '.model.bin', binary=True)
-    model.save_word2vec_format(outfile + '.model.txt', binary=False)
-...
+model = gensim.models.Word2Vec(DirOfPlainTextCorpus('/path/to/dir'), size=200, min_count=5, workers=2)
+```
