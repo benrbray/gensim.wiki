@@ -22,7 +22,7 @@ A: Given a model `lsi = LsiModel(X, ...)`, with the truncated singular value dec
   `V = gensim.matutils.corpus2dense(lsi[X], len(lsi.projection.s)).T / lsi.projection.s`, to get `V` as a 2d numpy array.
 
 ###Q4: How do you output the U, S, V^T matrices of LSI?
-A: After creating the LSI model `lsi = models.LsiModel(corpus, ...)`, the U and S matrices are in `lsi.projection.u` and `lsi.projection.s`. The V (or V^T) matrix is not stored explicitly -- if you need it, you can compute it with an extra pass over `corpus` (see Q3 above).
+A: After creating the LSI model `lsi = models.LsiModel(corpus, ...)`, the U and S matrices are in `lsi.projection.u` and `lsi.projection.s`. The V (or V^T) matrix is not stored explicitly, because it may not fit in memory (it's shape is #docs #topics). If you need V, you can compute it with an extra pass over `corpus`, using gensim's streaming `lsi[corpus]` API (see Q3 above).
 
 
 ###Q5: I am getting out of memory errors with LSI. How much memory do I need?
