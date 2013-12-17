@@ -102,7 +102,7 @@ new_dict.filter_extremes(keep_n=100000)
 new_dict.save('filtered.dict')
 
 # now transform the corpus
-corpus = corpora.MmCorpus(data_dir + 'corpus.mm')
+corpus = corpora.MmCorpus('corpus.mm')
 old2new = {old_dict.token2id[token]:new_id for new_id, token in new_dict.iteritems()}
 vt = VocabTransform(old2new)
 corpora.MmCorpus.serialize('filtered_corpus.mm', vt[corpus], id2word=new_dict)
