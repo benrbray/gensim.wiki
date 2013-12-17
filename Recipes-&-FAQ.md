@@ -83,3 +83,28 @@ class DirOfPlainTextCorpus(object):
 
 model = gensim.models.Word2Vec(DirOfPlainTextCorpus('/path/to/dir'), size=200, min_count=5, workers=2)
 ```
+
+###Q8: How can I filter a saved corpus and its corresponding dictionary ?
+
+A: (by [Yaser Martinez](https://github.com/elyase))
+
+The function `dictionary.filter_extremes` changes the original IDs so we need to reread and rewrite the old corpus using a transformation:
+
+```python
+
+import copy 
+from gensim.models import VocabTransform
+
+# filter the dictionary
+old_dict = corpora.Dictionary.load('old.dict')
+new_dict = copy.deepcopy(old_dict)
+new_dict.filter_extremes(keep_n=100000)
+new_dict.save('filtered.dict')
+
+# now transform the corpus
+corpus = corpora.MmCorpus(data_dir + 'corpus.mm')
+old2new = {old_dict.token2id[token]:new_id for new_id, token in new_dict.iteritems()}
+vt = VocabTransform(old2new)
+corpora.MmCorpus.serialize('filtered_corpus.mm', vt[corpus], id2word=new_dict)
+
+```
