@@ -84,11 +84,11 @@ class DirOfPlainTextCorpus(object):
 model = gensim.models.Word2Vec(DirOfPlainTextCorpus('/path/to/dir'), size=200, min_count=5, workers=2)
 ```
 
-###Q8: How can I filter a saved corpus and its corresponding dictionary ?
+###Q8: How can I filter a saved corpus and its corresponding dictionary?
 
 A: (by [Yaser Martinez](https://github.com/elyase))
 
-The function `dictionary.filter_extremes` changes the original IDs so we need to reread and rewrite the old corpus using a transformation:
+The function `dictionary.filter_extremes` changes the original IDs so we need to reread and (optionally) rewrite the old corpus using a transformation:
 
 ```python
 
