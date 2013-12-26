@@ -77,9 +77,9 @@ To finalize the release, merge its branch into `master` and `develop`, and tag `
 And update PyPi & documentation:
 
     $ cd docs/src; make clean html upload
-    $ python2.5 ./setup.py test # run tests
+    $ python ./setup.py test # run tests
     $ tox # run tests on multiple python versions/installations
-    $ python2.5 ./setup.py sdist bdist_egg register upload
+    $ python ./setup.py sdist bdist_wheel upload
 
 Legal
 ------
