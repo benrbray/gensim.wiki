@@ -30,7 +30,7 @@ A: The final model is stored as a matrix of `num_terms x num_topics` numbers. Wi
 
 That's just the output -- during the actual computation of this model, temporary copies are needed, so in practice, you'll need about 3x that amount. For the 100k dictionary and 500 topics example, you'll actually need ~1.2GB to create the LSI model.
 
-When out of memory, you'll have to either reduce the dictionary size or the number of topics. The memory footprint is not affected by the number of training documents, though.
+When out of memory, you'll have to either reduce the dictionary size or the number of topics (or add RAM!). The memory footprint is not affected by the number of training documents, though.
 
 ###Q6: I have many text files under a directory, each file is a single document. How do I create a corpus from that?
 A: See http://radimrehurek.com/gensim/tut1.html#corpus-streaming-one-document-at-a-time . If you're having trouble going through the files, have a look at the following snippet (it accepts all `.txt` files, even in nested subdirectories):
