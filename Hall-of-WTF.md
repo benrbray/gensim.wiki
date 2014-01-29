@@ -14,7 +14,7 @@ would be of a good help, but i could not find the tool anywhere, Please, any hel
 ```
 
 
-### [Is It a Bug?](https://groups.google.com/d/msg/gensim/hBVLbWRLzBk/vmjMt4IzXzYJ)
+### [You tell me!](https://groups.google.com/d/msg/gensim/hBVLbWRLzBk/vmjMt4IzXzYJ)
 
 ```
 Hi, I have a collection of more than 200,000 docs (small, no more than 10 lines 
