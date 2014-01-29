@@ -2,7 +2,7 @@ A collection of memorable posts from the mailing list of **"Gensim, topic modeli
 
 Names are edited out, because this is not about shaming. Just a little merriment in the support drudgery.
 
-In words of Charles Babbage, "I can't even begin to apprehend the confusion..."
+In the words of Charles Babbage, "I can't even begin to apprehend the confusion..."
 
 ### Does Anyone Know a Tool for Topic Modeling, By Any Chance?
 
