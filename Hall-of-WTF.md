@@ -4,7 +4,7 @@ Names are edited out, because this is not about shaming. Just a little merriment
 
 In the words of Charles Babbage, "I can't even begin to apprehend the confusion..."
 
-### Does Anyone Know a Tool for Topic Modeling, By Any Chance?
+### [Does Anyone Know a Tool for Topic Modeling, By Any Chance?](https://groups.google.com/d/msg/gensim/ol8SuDD6gRI/n2yT4HZvncEJ)
 
 ```
 I am working on a research that uses LSA topic modeling as a method to
@@ -14,7 +14,7 @@ would be of a good help, but i could not find the tool anywhere, Please, any hel
 ```
 
 
-### Is It a Bug?
+### [Is It a Bug?](https://groups.google.com/d/msg/gensim/hBVLbWRLzBk/vmjMt4IzXzYJ)
 
 ```
 Hi, I have a collection of more than 200,000 docs (small, no more than 10 lines 
@@ -23,7 +23,7 @@ times more. Is it a bug?
 ```
 
 
-### The Large/Small Haiku
+### [The Large/Small Haiku](https://groups.google.com/forum/#!topic/gensim/21Jv6k6eqIw)
 ```
 Hi,
 
