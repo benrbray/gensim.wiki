@@ -1,4 +1,4 @@
-A collection of memorable posts from the mailing list of **"Gensim, topic modeling for humans"**.
+A collection of memorable posts from the [mailing list](https://groups.google.com/forum/#!forum/gensim) of **"Gensim, topic modeling for humans"**.
 
 Names are edited out, because this is not about shaming. Just a little merriment in the support drudgery.
 
