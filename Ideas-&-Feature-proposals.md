@@ -106,7 +106,7 @@ Evaluation can use the Lee corpus of human similarity judgements included in gen
 
 ##  Explicit Semantic Analysis, ESA
 
-**Background**:
+**Background**: ESA is a different method of unsupervised document analysis, using Wikipedia as a resource. It uses a different type of analysis to the [Bayesian/linear algebra/numerical] models already in gensim, making for a refreshing addition.
 
 **To do**: Implement ESA in gensim and evaluate. Optionally also implement a distributed cluster version, or a version that can use multiple cores on the same machine.
 
@@ -116,4 +116,5 @@ We aim for robust, industry-strength implementations in gensim, not flimsy acade
 
 Evaluation can use the Lee corpus of human similarity judgements included in gensim, or evaluate in some other way.
 
-**Resources**:
+**Resources**: [Explicit Semantic Analysis](http://en.wikipedia.org/wiki/Explicit_semantic_analysis). There's a tentative pull request on [github #107](https://github.com/piskvorky/gensim/pull/107), which is not up to gensim standards and needs further polishing/engineering.
+
