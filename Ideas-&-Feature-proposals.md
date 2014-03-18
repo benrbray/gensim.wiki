@@ -26,9 +26,11 @@ Ideally the solution will wrap an existing dedicated, fast, robust library; crea
 
 ## Distributed computing
 
-**Background**: Gensim contains distributed implementations of several algorithms. The implementation uses Pyro for network communication and is fairly low-level.
+**Background**: Gensim contains distributed implementations of several algorithms. The implementations use [Pyro4](http://pythonhosted.org/Pyro4/) for network communication and are fairly low-level.
 
-**To do**: Investigate + integrate one of the higher level frameworks for distributed computation, so that gensim can plug into them without reinventing the wheel. Implement one of the algorithms in gensim in this framework (for example, the online Latent Semantic Analysis aka online truncated Singular Value Decomposition). The solution **must support online computation** (data coming as a non-repeatable stream of documents); batch processing is not enough.
+**To do**: Investigate + integrate one of the higher level frameworks for distributed computation, so that gensim can plug into them without reinventing the wheel. Implement one of the algorithms in gensim in this framework: for example, adapt the distributed [online Latent Semantic Analysis](http://radimrehurek.com/gensim/models/lsimodel.html) or [online LDA](http://radimrehurek.com/gensim/models/ldamodel.html) that are already in gensim.
+
+The solution **must support online computation** (data coming as a non-repeatable stream of documents); batch processing is not enough.
 
 **Resources**: [Spark](http://spark.apache.org/), [Disco](http://discoproject.org/), [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html)
 
@@ -117,4 +119,3 @@ We aim for robust, industry-strength implementations in gensim, not flimsy acade
 Evaluation can use the Lee corpus of human similarity judgements included in gensim, or evaluate in some other way.
 
 **Resources**: [Explicit Semantic Analysis](http://en.wikipedia.org/wiki/Explicit_semantic_analysis). There's a tentative pull request on [github #107](https://github.com/piskvorky/gensim/pull/107), which is not up to gensim standards and needs further polishing/engineering.
-
