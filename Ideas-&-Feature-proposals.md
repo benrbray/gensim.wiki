@@ -92,10 +92,28 @@ Evaluation can use the Lee corpus of human similarity judgements included in gen
 
 ##  Supervised LDA
 
-**Background**: Users have requested "supervised LDA" in gensim. 
+**Background**: Users have requested "supervised Latent Dirichlet Allocation, LDA" in gensim.
+
+**To do**: Implement sLDA in a scalable manner in gensim and evaluate. Optionally also implement a distributed cluster version, or a version that can use multiple cores on the same machine.
+
+Implementation must accept data in stream format (sequence of document vectors). It can use NumPy/SciPy as building blocks, pushing as much number crunching in low-level (ideally, BLAS) routines as possible.
+
+We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples.
+
+Evaluation can use the Lee corpus of human similarity judgements included in gensim, or evaluate in some other way.
 
 **Resources**: Wang&Blei&Fei's [sLDA paper](http://www.cs.cmu.edu/~chongw/slda/). Ramage &al's [Labeled LDA](http://aclweb.org/anthology//D/D09/D09-1026.pdf). [Gensim github issue #121](https://github.com/piskvorky/gensim/issues/121)
 
-##  Explicit Semantic Analysis
+##  Explicit Semantic Analysis, ESA
 
-TODO
+**Background**:
+
+**To do**: Implement ESA in gensim and evaluate. Optionally also implement a distributed cluster version, or a version that can use multiple cores on the same machine.
+
+Implementation must accept data in stream format (sequence of document vectors). It can use NumPy/SciPy as building blocks, pushing as much number crunching in low-level (ideally, BLAS) routines as possible.
+
+We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples.
+
+Evaluation can use the Lee corpus of human similarity judgements included in gensim, or evaluate in some other way.
+
+**Resources**:
