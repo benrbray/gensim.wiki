@@ -1,5 +1,7 @@
 A list of ideas for new functionality and projects in [Gensim, topic modelling for humans](https://github.com/piskvorky/gensim/), a Python package for efficient, large-scale topic modeling.
 
+Gensim streamed interface => large datasets (larger than RAM, potentially infinite streams of data). Means stringent requirements on online learning and top performance.
+
 If you'd like to work on any of these, get in touch on the [gensim mailing list](https://groups.google.com/forum/#!forum/gensim).
 
 ---
@@ -75,3 +77,6 @@ TODO
 
 TODO
 
+##  Explicit Semantic Analysis
+
+TODO
