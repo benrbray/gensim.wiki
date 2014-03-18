@@ -4,16 +4,17 @@ If you'd like to work on any of these, get in touch on the [gensim mailing list]
 
 ---
 
-## Fast k-NN library
+## Integrate a fast k-NN library
 
 **Background**: FIXME * maybe replace the compute-all-then-only-return-top10 algorithm with something more sophisticated... if it actually improves performance
-
 
 **To do**: Integrate a fast k-NN library, to supplement the large scale similarity retrieval already in gensim.
 
 Follow the Wikipedia retrieval benchmarks at http://radimrehurek.com/2014/01/performance-shootout-of-nearest-neighbours-querying/ .
 
 Implement classes that follow the `Similarity` API, but use [NearPy](http://nearpy.io/), [kgraph](http://www.kgraph.org/) or [ANNoy](https://github.com/spotify/annoy).
+
+Ideally this wraps an existing dedicated, fast, robust library; creating a **good** and scalable kNN library is a non-trivial task. Most academic implementations don't fit the bill; see the summary at http://radimrehurek.com/2013/12/performance-shootout-of-nearest-neighbours-contestants/#survivors
 
 **Resources**: Developers of all the packages mentioned above are responsive, aware of gensim and open to improvements/feedback. Gensim contains a super fast, linear scan for similarity search, which serves as a baseline for any benchmarking and as API reference.
 
