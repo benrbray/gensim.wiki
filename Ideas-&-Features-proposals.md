@@ -18,6 +18,8 @@ Ideally this wraps an existing dedicated, fast, robust library; creating a **goo
 
 **Resources**: Developers of all the packages mentioned above are responsive, aware of gensim and open to improvements/feedback. Gensim contains a super fast, linear scan for similarity search, which serves as a baseline for any benchmarking and as API reference.
 
+[Github ticket #51](https://github.com/piskvorky/gensim/issues/51) has some theoretical pointers; the benchmark on Wikipedia data has practical code and an ecosystem summary.
+
 ## Distributed computing
 
 **Background**: Gensim contains distributed implementations of several algorithms. The implementation uses Pyro for network communication and is fairly low-level.
@@ -64,3 +66,12 @@ TODO
 * new visualization package; design interfaces based on a gensim user survey
   * pie charts for LDA topic visualization
   * document-document similarity visualizations etc.
+
+## Online NNMF
+
+TODO
+
+##  Supervised LDA
+
+TODO
+
