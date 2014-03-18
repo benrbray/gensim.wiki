@@ -58,17 +58,21 @@ The network communication must use a fast protocol (Pyro? ØMQ?), so as to not i
 
 **To do**: Create a codebase that works in both Python2 and Python3, transparently. This must be implemented in a way that enables developers to make changes in a single place to affect both py2 and py3; editing two separate code bases simultaneously is not acceptable. Use Unicode internally, everywhere, including classes that expect utf8 on input right now for memory reasons.
 
-**Resources** [Lars Buitinck](https://github.com/larsmans) already started with the port, using the [six](https://pypi.python.org/pypi/six) library for dual-base compatibility. Finish the port, including unit tests.
+**Resources**: [Lars Buitinck](https://github.com/larsmans) already started with the port, using the [six](https://pypi.python.org/pypi/six) library for dual-base compatibility. Finish the port, including unit tests.
 
 There's also a py3 port of gensim on github by Parikshit Samant: https://github.com/samantp/gensimPy3 . This port is "py3k only" and is already out of date.
 
 Gensim github [ticket #122](https://github.com/piskvorky/gensim/issues/122)
 
-## Visualization
+## Visualizations
 
-**Background**: Gensim's motto is "topic modelling for humans". Humans really like visualizations, plus topic modelling lends itself to pie charts and graphs very naturally.
+**Background**: Gensim's motto is "topic modelling for humans". Humans like visualizations, and topic modelling lends itself to pie charts and document graphs very naturally.
 
-**To do**: survey the ways people visualize topic models. Integrate a visualization package, or implement own. Examples: display how topics are composed of words. How documents are composed of topics. How corpus is composed of topics. Make the visualization interactive -- go from words to topics, explore the model.
+**To do**: survey the ways people visualize topic models. Integrate a visualization package, or implement own. Build on top of modern technologies like [d3.js](http://d3js.org/), or Continuum's [Bokeh](http://bokeh.pydata.org/).
+
+The scope of this project can range from a few visualization routines to a full HTTP client/server framework, ala [Termite](https://github.com/uwdata/termite-data-server).
+
+Example plots: display how topics are composed of words. How documents are composed of topics. How corpus is composed of topics. Make the visualization interactive -- go from words to topics, explore the model.
 
 **Resources**: Jason Chuang's [Termite](https://github.com/uwdata/termite-data-server) package. Allison Chaney's [TMVE, Topic Model Visualization Engine](https://code.google.com/p/tmve/).
 
@@ -84,7 +88,7 @@ We aim for robust, industry-strength implementations in gensim, not flimsy acade
 
 Evaluation can use the Lee corpus of human similarity judgements included in gensim, or evaluate in some other way.
 
-**Resources**: [github issue #132](https://github.com/piskvorky/gensim/issues/132).
+**Resources**: [Online NMF](http://en.wikipedia.org/wiki/Online_NMF). [Gensim github issue #132](https://github.com/piskvorky/gensim/issues/132).
 
 ##  Supervised LDA
 
