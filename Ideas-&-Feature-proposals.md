@@ -64,7 +64,7 @@ The network communication must use a fast protocol (Pyro? ØMQ?), so as to not i
 
 There's also a py3 port of gensim on github by Parikshit Samant: https://github.com/samantp/gensimPy3 . This port is "py3k only" and is already out of date.
 
-Gensim github [ticket #122](https://github.com/piskvorky/gensim/issues/122)
+Gensim github [ticket #122](https://github.com/piskvorky/gensim/issues/122).
 
 ## Visualizations
 
@@ -104,7 +104,13 @@ We aim for robust, industry-strength implementations in gensim, not flimsy acade
 
 Evaluation can use the Lee corpus of human similarity judgements included in gensim, or evaluate in some other way.
 
-**Resources**: Wang&Blei&Fei's [sLDA paper](http://www.cs.cmu.edu/~chongw/slda/). Ramage &al's [Labeled LDA](http://aclweb.org/anthology//D/D09/D09-1026.pdf). [Gensim github issue #121](https://github.com/piskvorky/gensim/issues/121)
+**Resources**: Wang&Blei&Fei's [sLDA paper](http://www.cs.cmu.edu/~chongw/slda/).
+
+Ramage &al's [Labeled LDA](http://aclweb.org/anthology//D/D09/D09-1026.pdf).
+
+Implementation of sLDA on [David Blei's page](https://www.cs.princeton.edu/~blei/topicmodeling.html).
+
+[Gensim github issue #121](https://github.com/piskvorky/gensim/issues/121).
 
 ##  Explicit Semantic Analysis, ESA
 
@@ -118,4 +124,27 @@ We aim for robust, industry-strength implementations in gensim, not flimsy acade
 
 Evaluation can use the Lee corpus of human similarity judgements included in gensim, or evaluate in some other way.
 
-**Resources**: [Explicit Semantic Analysis](http://en.wikipedia.org/wiki/Explicit_semantic_analysis). There's a tentative pull request on [github #107](https://github.com/piskvorky/gensim/pull/107), which is not up to gensim standards and needs further polishing/engineering.
+**Resources**: [Explicit Semantic Analysis](http://en.wikipedia.org/wiki/Explicit_semantic_analysis).
+
+There's a tentative pull request on [github #107](https://github.com/piskvorky/gensim/pull/107), which is not up to gensim standards and needs further polishing/engineering.
+
+
+##  Dynamic Topic Models
+
+**Background**: Dynamic topic models are generative models that can be used to analyze the evolution of (unobserved) topics of a collection of documents over time. This family of models was proposed by David Blei and John Lafferty and is an extension to Latent Dirichlet Allocation (LDA) that can handle sequential documents.
+
+**To do**: Implement DTM in gensim and evaluate. Optionally also implement a distributed cluster version, or a version that can use multiple cores on the same machine.
+
+Implementation must accept data in stream format (sequence of document vectors). It can use NumPy/SciPy as building blocks, pushing as much number crunching in low-level (ideally, BLAS) routines as possible.
+
+We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples.
+
+Gensim doesn't include any support for "data time streams", or time tags, at the moment. So part of this project will be engineering a clean API for this new functionality.
+
+**Resources**: [Dynamic Topic Models](http://en.wikipedia.org/wiki/Dynamic_topic_model).
+
+Original Blei&Lafferty article [PDF](http://www.cs.cmu.edu/~lafferty/pub/dtm.pdf).
+
+Wang&Blei&Heckerman article on Continuous Time Dynamic Topic Model [PDF](http://arxiv.org/pdf/1206.3298.pdf).
+
+Academic implementation of DTM on [David Blei's page](https://www.cs.princeton.edu/~blei/topicmodeling.html).
