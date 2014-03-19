@@ -32,7 +32,7 @@ Ideally the solution will wrap an existing dedicated, fast, robust library; crea
 
 The solution **must support online computation** (data coming as a non-repeatable stream of documents); batch processing is not enough.
 
-**Resources**: [Spark](http://spark.apache.org/), [Disco](http://discoproject.org/), [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html)
+**Resources**: [Spark](http://spark.apache.org/), [Disco](http://discoproject.org/), [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html).
 
 ## Sanity checks
 
