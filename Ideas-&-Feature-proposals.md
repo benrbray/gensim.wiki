@@ -16,13 +16,13 @@ The current implementation has linear complexity in the number of indexed docume
 
 **To do**: Evaluate and integrate a fast library for approximate k-NN search.
 
-Implement classes that follow the `Similarity` API, using existing libraries like [NearPy](http://nearpy.io/), [kgraph](http://www.kgraph.org/), [ANNoy](https://github.com/spotify/annoy) or similar.
+Implement classes that follow the [Similarity](http://radimrehurek.com/gensim/similarities/docsim.html) API, using existing libraries like [NearPy](http://nearpy.io/), [kgraph](http://www.kgraph.org/), [ANNoy](https://github.com/spotify/annoy) or similar.
 
 Ideally the solution will wrap an existing dedicated, fast, robust library; writing a **good** and scalable k-NN library is a non-trivial task. Most academic implementations don't fit the bill; see exploration of the Python landscape and summary at http://radimrehurek.com/2013/12/performance-shootout-of-nearest-neighbours-contestants/#survivors
 
-**Resources**: Developers of all the packages mentioned above are responsive, aware of gensim and open to improvements/feedback. Gensim contains a super fast, linear scan for similarity search, which serves as a baseline for any benchmarking and as API reference.
+**Resources**: Developers of all the packages mentioned above are responsive, aware of gensim and open to improvements/feedback. Gensim contains a super fast, linear scan for similarity search, which can serve as a baseline for any benchmarking and as API reference.
 
-[Github ticket #51](https://github.com/piskvorky/gensim/issues/51) has some theoretical pointers; this [benchmark](http://radimrehurek.com/2014/01/performance-shootout-of-nearest-neighbours-querying/) on Wikipedia data (~3.5 million documents) has practical code and an ecosystem summary.
+[Github ticket #51](https://github.com/piskvorky/gensim/issues/51) has some theoretical pointers; this [benchmark](http://radimrehurek.com/2014/01/performance-shootout-of-nearest-neighbours-querying/) of kNN libraries on Wikipedia data (~3.5 million documents) has practical code and an ecosystem summary.
 
 ## Distributed computing
 
