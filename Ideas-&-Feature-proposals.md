@@ -18,7 +18,7 @@ The current implementation has linear complexity in the number of indexed docume
 
 Implement classes that follow the `Similarity` API, using existing libraries like [NearPy](http://nearpy.io/), [kgraph](http://www.kgraph.org/), [ANNoy](https://github.com/spotify/annoy) or similar.
 
-Ideally the solution will wrap an existing dedicated, fast, robust library; creating a **good** and scalable k-NN library is a non-trivial task. Most academic implementations don't fit the bill; see exploration of the Python landscape and summary at http://radimrehurek.com/2013/12/performance-shootout-of-nearest-neighbours-contestants/#survivors
+Ideally the solution will wrap an existing dedicated, fast, robust library; writing a **good** and scalable k-NN library is a non-trivial task. Most academic implementations don't fit the bill; see exploration of the Python landscape and summary at http://radimrehurek.com/2013/12/performance-shootout-of-nearest-neighbours-contestants/#survivors
 
 **Resources**: Developers of all the packages mentioned above are responsive, aware of gensim and open to improvements/feedback. Gensim contains a super fast, linear scan for similarity search, which serves as a baseline for any benchmarking and as API reference.
 
@@ -33,6 +33,19 @@ Ideally the solution will wrap an existing dedicated, fast, robust library; crea
 The solution **must support online computation** (data coming as a non-repeatable stream of documents); batch processing is not enough.
 
 **Resources**: [Spark](http://spark.apache.org/), [Disco](http://discoproject.org/), [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html). Get in touch on the [mailing list](https://groups.google.com/forum/#!forum/gensim)/[@radimrehurek](https://twitter.com/radimrehurek)/[@ogrisel](https://twitter.com/ogrisel).
+
+## Visualizations
+
+**Background**: Gensim's motto is "topic modelling for humans". Humans like visualizations, and topic modelling lends itself to pie charts and document graphs very naturally.
+
+**To do**: survey the ways people visualize topic models. Integrate a visualization package, or implement own. Build on top of modern technologies like [d3.js](http://d3js.org/), or Continuum's [Bokeh](http://bokeh.pydata.org/).
+
+The scope of this project can range from a few visualization routines to a full HTTP client/server framework, ala [Termite](https://github.com/uwdata/termite-data-server).
+
+Example plots: display how topics are composed of words. How documents are composed of topics. How corpus is composed of topics. Make the visualization interactive -- go from words to topics, explore the model.
+
+**Resources**: Jason Chuang's [Termite](https://github.com/uwdata/termite-data-server) package. Allison Chaney's [TMVE, Topic Model Visualization Engine](https://code.google.com/p/tmve/).
+
 
 ## Sanity checks
 
@@ -65,18 +78,6 @@ The network communication must use a fast protocol (Pyro? ØMQ?), so as to not i
 There's also a py3 port of gensim on github by Parikshit Samant: https://github.com/samantp/gensimPy3 . This port is "py3k only" and is already out of date.
 
 Gensim github [ticket #122](https://github.com/piskvorky/gensim/issues/122).
-
-## Visualizations
-
-**Background**: Gensim's motto is "topic modelling for humans". Humans like visualizations, and topic modelling lends itself to pie charts and document graphs very naturally.
-
-**To do**: survey the ways people visualize topic models. Integrate a visualization package, or implement own. Build on top of modern technologies like [d3.js](http://d3js.org/), or Continuum's [Bokeh](http://bokeh.pydata.org/).
-
-The scope of this project can range from a few visualization routines to a full HTTP client/server framework, ala [Termite](https://github.com/uwdata/termite-data-server).
-
-Example plots: display how topics are composed of words. How documents are composed of topics. How corpus is composed of topics. Make the visualization interactive -- go from words to topics, explore the model.
-
-**Resources**: Jason Chuang's [Termite](https://github.com/uwdata/termite-data-server) package. Allison Chaney's [TMVE, Topic Model Visualization Engine](https://code.google.com/p/tmve/).
 
 ## Online NNMF
 
