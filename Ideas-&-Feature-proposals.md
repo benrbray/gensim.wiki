@@ -164,3 +164,5 @@ Implementation must accept data in stream format (sequence of document vectors).
 We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples.
 
 **Resources**: "The Author-Topic Model for Authors and Documents" by Rosen-Zvi&al [PDF](http://www.datalab.uci.edu/author-topic/398.pdf).
+
+Christopher Grainger [offered help](https://groups.google.com/d/msg/gensim/as9dE38r_B0/XOxVCm5yVIwJ).
