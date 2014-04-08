@@ -140,7 +140,7 @@ Implementation must accept data in stream format (sequence of document vectors).
 
 We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples.
 
-Gensim doesn't include any support for "data time streams", or time tags, at the moment. So part of this project will be engineering a clean API for this new functionality.
+Gensim doesn't include any support for "timed streams", or time tags, at the moment. So part of this project will be engineering a clean API for this new functionality.
 
 **Resources**: [Dynamic Topic Models](http://en.wikipedia.org/wiki/Dynamic_topic_model).
 
@@ -149,3 +149,18 @@ Original Blei&Lafferty article [PDF](http://www.cs.cmu.edu/~lafferty/pub/dtm.pdf
 Wang&Blei&Heckerman article on Continuous Time Dynamic Topic Model [PDF](http://arxiv.org/pdf/1206.3298.pdf).
 
 Academic implementation of DTM on [David Blei's page](https://www.cs.princeton.edu/~blei/topicmodeling.html).
+
+
+##  Author-Topic Models
+
+**Background:** A generative model for documents that extends LDA to include authorship information. Each author is associated with a multinomial distribution over topics and each topic is associated with a multinomial distribution over words. 
+
+Applications to computing similarity between authors and entropy of author output.
+
+**To do**: Implement the author-topic model in gensim and evaluate. Optionally also implement a distributed cluster version, or a version that can use multiple cores on the same machine.
+
+Implementation must accept data in stream format (sequence of document vectors). It can use NumPy/SciPy as building blocks, pushing as much number crunching in low-level (ideally, BLAS) routines as possible.
+
+We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples.
+
+**Resources**: "The Author-Topic Model for Authors and Documents" by Rosen-Zvi &al. [PDF](http://www.datalab.uci.edu/author-topic/398.pdf)
