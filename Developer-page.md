@@ -77,8 +77,7 @@ To finalize the release, merge its branch into `master` and `develop`, and tag `
 And update PyPi & documentation:
 
     $ cd docs/src; make clean html upload
-    $ python ./setup.py test # run tests
-    $ tox # run tests on multiple python versions/installations
+    $ MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
     $ python ./setup.py sdist bdist_wheel upload
 
 Legal
