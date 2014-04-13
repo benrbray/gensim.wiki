@@ -170,10 +170,10 @@ Christopher Grainger [offered help](https://groups.google.com/d/msg/gensim/as9dE
 
 **Background**: Gensim strives for reasonable defaults/automatically tuned parameters, but there are usually a few knobs that can be turned for each model (such as the number of topics). Currently there is no support for automatically evaluating model quality, trying different values for these parameters. Users must write an explicit for-loop, going through desired values and recording the best performing combination.
 
-**To do**: Integrate/implement an API that automates going through desired parameter values and records the best combination. Ideally, the evaluation happens in parallel, to speed things up and make better use of multicore/cluster setups.
+**To do**: Design an API that automates going through desired parameter values and records the best combination. Ideally, the evaluation happens in parallel, to speed things up and make better use of multicore/cluster setups.
 
-The API must support streamed input (iterables) and piping several transformations one after another, each with different set of possible parameters (e.g. Dictionary's `filter_extremes` followed by tf-idf's `normalization` followed by LSI's `num_topics`).
+The API must support streamed input (iterables) and piping several transformations one after another, each with different set of available parameters (e.g. Dictionary's `filter_extremes` followed by tf-idf's `normalization` followed by LSI's `num_topics`).
 
-**Resources**: Scikit-learn has a good [API for parameter grid search](http://scikit-learn.org/stable/modules/grid_search.html), including parallelization. Maybe integrate the scikit-learn parameter search methods directly if they're powerful enough to do data streaming; otherwise reimplement the loops directly. 
+**Resources**: Scikit-learn has a good [API for parameter grid search](http://scikit-learn.org/stable/modules/grid_search.html), including parallelization. Maybe integrate the scikit-learn search methods directly if they're powerful enough to do accept streamed data; otherwise reimplement the loops directly.
 
 Parallelization resources: [multiprocessing](https://docs.python.org/2/library/multiprocessing.html), [joblib](https://pythonhosted.org/joblib/), [celery](http://www.celeryproject.org/).
