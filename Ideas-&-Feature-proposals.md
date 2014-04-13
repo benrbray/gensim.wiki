@@ -172,7 +172,7 @@ Christopher Grainger [offered help](https://groups.google.com/d/msg/gensim/as9dE
 
 **To do**: Design an API that automates going through desired parameter values and records the best combination. Ideally, the evaluation happens in parallel, to speed things up and make better use of multicore/cluster setups.
 
-The API must support streamed input (iterables) and piping several transformations one after another, each with different set of available parameters (e.g. Dictionary's `filter_extremes` followed by tf-idf's `normalization` followed by LSI's `num_topics`).
+The API must support streamed input (iterables) and piping several transformations one after another, each with different set of available parameters (e.g. Dictionary's `filter_extremes` followed by TF-IDF's `normalization` followed by LSI's `num_topics`).
 
 **Resources**: Scikit-learn has a good [API for parameter grid search](http://scikit-learn.org/stable/modules/grid_search.html), including parallelization. Maybe integrate the scikit-learn search methods directly if they're powerful enough to do accept streamed data; otherwise reimplement the loops directly.
 
