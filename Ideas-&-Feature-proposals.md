@@ -150,7 +150,6 @@ Wang&Blei&Heckerman article on Continuous Time Dynamic Topic Model [PDF](http://
 
 Academic implementation of DTM on [David Blei's page](https://www.cs.princeton.edu/~blei/topicmodeling.html).
 
-
 ##  Author-Topic Models
 
 **Background:** A generative model for documents that extends LDA to include authorship information. Each author is associated with a multinomial distribution over topics and each topic is associated with a multinomial distribution over words. 
@@ -166,3 +165,13 @@ We aim for robust, industry-strength implementations in gensim, not flimsy acade
 **Resources**: "The Author-Topic Model for Authors and Documents" by Rosen-Zvi&al [PDF](http://www.datalab.uci.edu/author-topic/398.pdf).
 
 Christopher Grainger [offered help](https://groups.google.com/d/msg/gensim/as9dE38r_B0/XOxVCm5yVIwJ).
+
+##  Model selection
+
+**Background**: Gensim strives for reasonable defaults/automatically tuned parameters, but there are usually a few knobs that can be turned for each model (such as the number of topics). Currently there is no support for automatically evaluating model quality, trying different values for these parameters. Users must write an explicit for-loop, going through desired values and recording the best performing combination.
+
+**To do**: Integrate/implement an API that automates going through desired parameter values and records the best combination. Ideally, the evaluation happens in parallel, to speed things up and make better use of multicore/cluster setups.
+
+**Resources**: Scikit-learn has a great API for parameter grid search, and a good implementation incl. parallelization.
+
+
