@@ -148,6 +148,8 @@ Original Blei&Lafferty article [PDF](http://www.cs.cmu.edu/~lafferty/pub/dtm.pdf
 
 Wang&Blei&Heckerman article on Continuous Time Dynamic Topic Model [PDF](http://arxiv.org/pdf/1206.3298.pdf).
 
+Wang&McCallum: "Topics over time" [PDF](https://people.cs.umass.edu/~mccallum/papers/tot-kdd06.pdf).
+
 Academic implementation of DTM on [David Blei's page](https://www.cs.princeton.edu/~blei/topicmodeling.html).
 
 ##  Author-Topic Models
