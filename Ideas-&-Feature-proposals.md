@@ -182,7 +182,7 @@ Parallelization resources: [multiprocessing](https://docs.python.org/2/library/m
 
 ##  Nested Hierarchical Dirichlet Processes
 
-**Background**: Paisley, Wang, Blei, Jordan recently developed a [stochastic variational version of nested HDP](http://arxiv.org/pdf/1210.6738v4.pdf). It reportedly preforms better than HDP etc, (of course!).
+**Background**: Paisley, Wang, Blei, Jordan recently developed a [stochastic variational version of nested HDP](http://arxiv.org/pdf/1210.6738v4.pdf). It reportedly preforms better than HDP etc. (of course!).
 
 **To do**: Implement this model (probably extending / replacing the existing online HDP implementation in gensim) and evaluate it. Optionally also implement a distributed cluster version, or a version that can use multiple cores on the same machine.
 
@@ -191,4 +191,4 @@ Implementation must accept data in stream format (sequence of document vectors),
 We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner 
 cases, summarize insights into documentation tips and examples.
 
-**Resources**: "Nested Hierarchical Dirichlet Processes" by John Paisley, Chong Wang, David M. Blei and Michael I. Jordan [PDF](http://arxiv.org/pdf/1210.6738v4.pdf).
+**Resources**: "Nested Hierarchical Dirichlet Processes" by John Paisley, Chong Wang, David M. Blei and Michael I. Jordan [[PDF]](http://arxiv.org/pdf/1210.6738v4.pdf).
