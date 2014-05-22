@@ -179,3 +179,16 @@ The API must support streamed input (iterables) and piping several transformatio
 **Resources**: Scikit-learn has a good [API for parameter grid search](http://scikit-learn.org/stable/modules/grid_search.html), including parallelization. Maybe integrate the scikit-learn search methods directly if they're powerful enough to do accept streamed data; otherwise reimplement the loops directly.
 
 Parallelization resources: [multiprocessing](https://docs.python.org/2/library/multiprocessing.html), [joblib](https://pythonhosted.org/joblib/), [celery](http://www.celeryproject.org/).
+
+##  Nested Hierarchical Dirichlet Processes
+
+**Background**: Paisley, Wang, Blei, Jordan recently developed a [stochastic variational version of nested HDP](http://arxiv.org/pdf/1210.6738v4.pdf). It reportedly preforms better than HDP etc, (of course!).
+
+**To do**: Implement this model (probably extending / replacing the existing online HDP implementation in gensim) and evaluate it. Optionally also implement a distributed cluster version, or a version that can use multiple cores on the same machine.
+
+Implementation must accept data in stream format (sequence of document vectors), to allow large inputs.
+
+We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner 
+cases, summarize insights into documentation tips and examples.
+
+**Resources**: "Nested Hierarchical Dirichlet Processes" by John Paisley, Chong Wang, David M. Blei and Michael I. Jordan [PDF](http://arxiv.org/pdf/1210.6738v4.pdf).
