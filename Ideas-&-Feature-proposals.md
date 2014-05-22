@@ -191,4 +191,4 @@ Implementation must accept data in stream format (sequence of document vectors),
 We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner 
 cases, summarize insights into documentation tips and examples.
 
-**Resources**: "Nested Hierarchical Dirichlet Processes" by John Paisley, Chong Wang, David M. Blei and Michael I. Jordan [[PDF]](http://arxiv.org/pdf/1210.6738v4.pdf).
+**Resources**: "Nested Hierarchical Dirichlet Processes" by John Paisley, Chong Wang, David M. Blei and Michael I. Jordan [PDF](http://arxiv.org/pdf/1210.6738v4.pdf).
