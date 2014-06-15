@@ -67,17 +67,6 @@ The network communication must use a fast protocol (Pyro? ØMQ?), so as to not i
 
 **Resources**: gensim mailing list.
 
-## Port to Python3
-
-**Background**: Gensim was born as a Python2 package, using NumPy and SciPy for low-level computations. Both these libraries now support Python3, so there's no reason why gensim shouldn't work in Python3 too.
-
-**To do**: Create a codebase that works in both Python2 and Python3, transparently. This must be implemented in a way that enables developers to make changes in a single place to affect both py2 and py3; editing two separate code bases simultaneously is not acceptable. Use Unicode internally, everywhere, including classes that expect utf8 on input right now for memory reasons.
-
-**Resources**: [Lars Buitinck](https://github.com/larsmans) already started with the port, using the [six](https://pypi.python.org/pypi/six) library for dual-base compatibility. Finish the port, including unit tests.
-
-There's also a py3 port of gensim on github by Parikshit Samant: https://github.com/samantp/gensimPy3 . This port is "py3k only" and is already out of date.
-
-Gensim github [ticket #122](https://github.com/piskvorky/gensim/issues/122).
 
 ## Online NNMF
 
