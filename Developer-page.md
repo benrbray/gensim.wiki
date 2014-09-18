@@ -64,13 +64,16 @@ To start a new release, first branch off `develop`:
     $ export RELEASE=0.7.8
     $ git checkout -b release-${RELEASE} develop
 
-To finalize the release, re-generate Cython files, merge the branch into `master` and `develop`, and tag `master`:
+To finalize the release, re-generate Cython files (if changed): 
 
     $ cython gensim/models/word2vec_inner.pyx
     $ git commit -a -m "regenerated C files with Cython"
+
+and then merge the branch into `master` and `develop`, tagging `master`:
+
     $ git checkout master
     $ git merge --no-ff release-${RELEASE}
-    $ git tag -a ${RELEASE}
+    $ git tag -a ${RELEASE} -m "${RELEASE}"
     $ git push --tags origin master
     $ git checkout develop
     $ git merge --no-ff release-${RELEASE}
