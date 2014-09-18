@@ -79,7 +79,7 @@ and then merge the branch into `master` and `develop`, tagging `master`:
     $ git merge --no-ff release-${RELEASE}
     $ git branch -d release-${RELEASE}
 
-And update PyPi & documentation:
+And update [PyPI](https://pypi.python.org/pypi/gensim) & [documentation](http://radimrehurek.com/gensim/):
 
     $ cd docs/src && make clean html upload && cd -
     $ MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
