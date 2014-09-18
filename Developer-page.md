@@ -78,7 +78,7 @@ To finalize the release, re-generate Cython files, merge the branch into `master
 
 And update PyPi & documentation:
 
-    $ cd docs/src; make clean html upload
+    $ cd docs/src && make clean html upload && cd -
     $ MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
     $ python ./setup.py sdist bdist_wheel upload
 
