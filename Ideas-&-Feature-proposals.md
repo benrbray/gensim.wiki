@@ -181,3 +181,39 @@ We aim for robust, industry-strength implementations in gensim, not flimsy acade
 cases, summarize insights into documentation tips and examples.
 
 **Resources**: "Nested Hierarchical Dirichlet Processes" by John Paisley, Chong Wang, David M. Blei and Michael I. Jordan [PDF](http://arxiv.org/pdf/1210.6738v4.pdf).
+
+## Pachinko Allocation Model
+
+**Background** Li, McCallum developed a hierarchical LDA-like model for document classification. They report 2-5% accuracy improvements over an LDA model on a test corpus. (http://people.cs.umass.edu/~mccallum/papers/pam-icml06.pdf)
+
+An implementation of this model may provide additional alternatives in choice of model, which in some cases may be helpful.
+
+An implementation must be heavily unit tested and and production-ready. It would use many of the same classes and methods as the LDA, which is a bonus in terms of a first pass at implementation.
+
+**Resources**
+Blei, D., Griffiths, T., Jordan, M., & Tenenbaum, J. (2004).
+Hierarchical topic models and the nested Chinese restaurant
+process. NIPS.
+
+Blei, D., Ng, A., & Jordan, M. (2003). Latent Dirichlet
+allocation. Journal of Machine Learning Research, 3,
+993–1022.
+
+Diggle, P. J., & Gratton, R. J. (1984). Monte Carlo methods
+of inference for implicit statistical models. Journal
+of the Royal Statistical Society B, 46, 193–227.
+
+Li, W., Blei, D., & McCallum, A. (2007). Nonparametric
+Bayes pachinko allocation.
+
+Li, W., & McCallum, A. (2006). Pachinko allocation:
+DAG-structured mixture models of topic correlations.
+ICML.
+
+Minka, T. (2000). Estimating a Dirichlet distribution.
+Rosen-Zvi, M., Griffiths, T., Steyvers, M., & Smyth, P.
+(2004). The author-topic model for authors and documents.
+UAI.
+
+Wallach, H. M. (2006). Topic modeling: beyond bag-ofwords.
+ICML.
