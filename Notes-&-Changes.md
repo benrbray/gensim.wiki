@@ -6,4 +6,5 @@
 
 ## `update_alpha`
 - Definitely add comments / organize
+- First instance of `dalpha` is unused
  
